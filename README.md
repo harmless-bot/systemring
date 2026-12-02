@@ -12,6 +12,12 @@
   <img src="docs/media/systemring-demo.gif" width="600" alt="Screen recording of the SystemRing preview. Aurora, Ocean, Holographic, and Prism bend as the pointer moves, and quick volume levels fan out above the ring.">
 </p>
 
+## SystemRing on the desktop
+
+<p align="center">
+  <img src="docs/media/systemring-live.gif" width="720" alt="SystemRing opening above the GitHub page and adjusting brightness and volume, with quick levels fanning out around the ring.">
+</p>
+
 ## Make it your own
 
 | 22 built-in themes | Your shortcuts, in one ring |
