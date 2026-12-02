@@ -1,43 +1,48 @@
-# SystemRing
+<p align="center">
+  <img src="docs/media/systemring-icon.png" width="104" height="104" alt="">
+</p>
+<h1 align="center">SystemRing</h1>
+<p align="center">Volume, brightness, windows, and shortcuts in one ring at your pointer.</p>
+<p align="center">
+  <strong><a href="https://github.com/harmless-bot/systemring/releases/latest">Download for macOS ↓</a></strong>
+  · <a href="https://github.com/harmless-bot/systemring/releases/download/v1.2.0/SystemRing-Demo.mp4">Watch the MP4</a>
+</p>
+<p align="center">macOS 15 or later · Apple silicon and Intel</p>
+<p align="center">
+  <img src="docs/media/systemring-demo.gif" width="600" alt="Screen recording of the SystemRing preview. Aurora, Ocean, Holographic, and Prism bend as the pointer moves, and quick volume levels fan out above the ring.">
+</p>
 
-SystemRing puts the macOS controls you reach for most in a liquid-glass ring at your pointer. Turn the volume down, dim a display, move a window, or start a focus timer in one gesture. Give different apps their own layout so the tools you need are where you expect them.
+## Make it your own
 
-[Download SystemRing](https://github.com/harmless-bot/systemring/releases/latest) · [Open source](docs/CREDITS.md) · [Contact](docs/CONTACT.md)
-
-## What it does
-
-| Feature | What it saves you |
+| 22 built-in themes | Your shortcuts, in one ring |
 | --- | --- |
-| System controls at the pointer | Adjust system or per-app volume, brightness, and room dimming. Use quick levels to jump to a preset, or hold Shift for fine steps. |
-| Rings for different apps | Assign a layout to your browser, editor, or media player in Ring Studio. Build slices for app launches, shortcuts, menu commands, and multi-step scenes. |
-| Window and workspace tools | Snap windows, move them to another display, restore their positions, or jump to a recent app. |
-| Capture and text tools | Take a screenshot, copy a capture to the clipboard, or extract text from a selected area using on-device recognition. |
-| Focus controls | Start a focus or break timer, keep your Mac awake, or use the wind-up timer for a custom duration. |
-| A ring you can tune | Pick from 22 themes with their own glass surfaces and motion. Adjust size, sound, haptics, triggers, and motion, or use macOS Reduce Motion. |
-| Practice and portability | Test gestures with simulated values, preview themes live, and export individual rings or a full library backup. |
+| [![Theme gallery with the Aurora preview and a grid of themes](docs/media/theme-gallery.webp)](docs/media/theme-gallery.webp) | [![Ring Studio showing the eight editable slices and center knob](docs/media/ring-studio.webp)](docs/media/ring-studio.webp) |
+
+- **Turn and tap.** Scroll to adjust volume, brightness, or dimming. Hold Shift for fine steps, or pause on a knob to reveal quick levels.
+- **Choose what goes where.** Give different apps their own rings. Add window layouts, focus timers, screenshots, or your own shortcuts.
 
 ## Get started
 
-1. Download the DMG from [Releases](https://github.com/harmless-bot/systemring/releases/latest) and drag **SystemRing** to **Applications**.
-2. Open **SystemRing** and use **Ring Practice** to learn the controls. Hold **Fn**, aim at a slice, and release. Use two fingers to scroll a knob, or turn a mouse wheel. Press **Esc** to cancel.
-3. For the ring over other apps, allow **Accessibility** from SystemRing’s **Permissions** screen. If your keyboard handles **Fn** differently, set a shortcut in **Triggers & Feel**.
+1. Open the [DMG](https://github.com/harmless-bot/systemring/releases/latest) and drag SystemRing into Applications.
+2. Try **Ring Practice** with simulated values. Hold **Fn**, aim at a slice, and release. Scroll to turn a knob or press **Esc** to cancel.
+3. Use SystemRing’s **Permissions** screen to enable Accessibility for the ring over other apps. Change the trigger under **Triggers & Feel**.
 
-The DMG contains a universal build for Apple silicon and Intel Macs running macOS 15 or later. This release uses an ad-hoc signature and has no Apple notarization. If macOS blocks the download, you can build and run your own copy from the source below.
+The download uses an ad-hoc signature. If macOS blocks it, build a local copy from the source below.
 
-## Privacy and macOS permissions
+<details>
+<summary>Permissions and privacy</summary>
 
-SystemRing requires no accounts or API keys and has no telemetry or background upload code. Settings and ring layouts are stored locally. User-selected actions can open another app, run an Apple Shortcut, or open a link using its system handler.
+- **Accessibility** enables the global ring, shortcuts, and window placement.
+- **Automation** is requested when an action controls another app.
+- **Screen & System Audio Recording** powers capture, on-device text recognition, and per-app audio.
+- Settings stay local. SystemRing uses no accounts, API keys, telemetry, or background uploads. The optional recent text clips feature keeps clips in memory. Ring exports may contain paths, shortcut names, and app associations.
+- Some trackpad and display functions use private macOS frameworks, so availability varies by OS and hardware. Playback speed requires an accessible speed slider under the pointer.
 
-- **Accessibility** powers the global ring, shortcuts, and window placement.
-- **Automation** is requested by actions that control supported apps.
-- **Screen & System Audio Recording** is used for capture, on-device text recognition, and per-app audio.
-- Recent text clips are optional and kept in memory. Ring exports and backups can include configured paths, shortcut names, and app associations. Review an export before sharing it.
-- Raw trackpad gestures and some display controls use private macOS frameworks. Availability can vary with the OS version, display, and input hardware.
-- Media controls use the macOS media keys. The playback speed knob needs an accessible speed slider under the pointer.
+</details>
+<details>
+<summary>Build from source and verify the download</summary>
 
-## Build from source
-
-Use macOS 15 or later and Xcode with the Metal Toolchain installed. The project uses Swift, SwiftUI, AppKit, Objective-C, and Metal, with no external package dependencies.
+Use macOS 15 or later and Xcode with the Metal Toolchain.
 
 ```sh
 swift test -c release
@@ -45,8 +50,10 @@ swift test -c release
 open build/SystemRing.app
 ```
 
-Run `./release.sh` to build a universal app, the DMG, and its SHA-256 checksum. To regenerate the original, procedurally drawn backdrops, run `swift Packaging/Artwork.swift Sources/SystemRing/Artwork`.
+Run `./release.sh` to build the universal DMG and its SHA-256 checksum. Regenerate the original backdrops with `swift Packaging/Artwork.swift Sources/SystemRing/Artwork`.
 
-Check a downloaded DMG by putting its matching `.sha256` file in the same folder and running `shasum -a 256 -c SystemRing-1.2.0.dmg.sha256`.
+Put the DMG and its matching checksum in the same directory, then run `shasum -a 256 -c SystemRing-1.2.0.dmg.sha256`.
 
-SystemRing is released under the [MIT License](LICENSE).
+</details>
+
+[MIT License](LICENSE) · [Open source](docs/CREDITS.md) · [Contact](docs/CONTACT.md)
